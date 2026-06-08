@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin • App JVP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#8B5E3C;
+    --primary-dark:#6F472B;
+    --background:#f5f6f8;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --warning:#f59e0b;
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:var(--background);
+}
+
+.sidebar{
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    width:280px;
+    height:100vh;
+
+    background:white;
+
+    box-shadow:var(--shadow);
+
+    padding:25px;
+}
+
+.logo{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+.logo img{
+
+    width:90px;
+    height:90px;
+    object-fit:contain;
+
+}
+
+.logo h2{
+
+    margin-top:10px;
+    color:var(--primary);
+
+}
+
+.menu{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+}
+
+.menu button{
+
+    border:none;
+    background:#f3f4f6;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    font-weight:600;
+
+}
+
+.menu button:hover{
+
+    background:var(--primary);
+    color:white;
+
+}
+
+.main{
+
+    margin-left:300px;
+    padding:25px;
+
+}
+
+.topbar{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    box-shadow:var(--shadow);
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+    margin-top:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.card h3{
+
+    margin-bottom:10px;
+
+}
+
+.big-number{
+
+    font-size:32px;
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+.section{
+
+    margin-top:25px;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.section h2{
+
+    margin-bottom:20px;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+table th,
+table td{
+
+    padding:12px;
+
+    border-bottom:
+    1px solid var(--border);
+
+    text-align:left;
+
+}
+
+.action{
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:white;
+
+}
+
+.approve{
+
+    background:var(--success);
+
+}
+
+.block{
+
+    background:var(--warning);
+
+}
+
+.delete{
+
+    background:var(--danger);
+
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    margin-bottom:10px;
+
+}
+
+textarea{
+
+    min-height:120px;
+
+}
+
+.primary-btn{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+    height:auto;
+
+}
+
+.main{
+
+    margin-left:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img src="logo.png">
+
+<h2>Admin JVP</h2>
+
+</div>
+
+<div class="menu">
+
+<button onclick="showSection('dashboard')">
+📊 Dashboard
+</button>
+
+<button onclick="showSection('usuarios')">
+👥 Usuários
+</button>
+
+<button onclick="showSection('eventos')">
+📅 Eventos
+</button>
+
+<button onclick="showSection('notificacoes')">
+🔔 Notificações
+</button>
+
+<button onclick="showSection('professores')">
+👨‍🏫 Professores
+</button>
+
+<button onclick="showSection('turmas')">
+🏫 Turmas
+</button>
+
+<button onclick="logout()">
+🚪 Sair
+</button>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Painel Administrativo</h1>
+
+<span id="adminEmail">
+Administrador
+</span>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Usuários</h3>
+
+<div class="big-number" id="totalUsuarios">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Eventos</h3>
+
+<div class="big-number" id="totalEventos">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Notificações</h3>
+
+<div class="big-number" id="totalNotificacoes">
+0
+</div>
+
+</div>
+
+</div>
+
+<div id="dashboard" class="section">
+
+<h2>Resumo Geral</h2>
+
+<p>
+Bem-vindo ao painel administrativo do App JVP.
+</p>
+
+</div>
+
+<div id="usuarios" class="section hidden">
+
+<h2>Gerenciar Usuários</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nome</th>
+<th>Email</th>
+<th>Status</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="usuariosTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div id="eventos" class="section hidden">
+
+<h2>Novo Evento</h2>
+
+<input
+id="eventoTitulo"
+placeholder="Título">
+
+<textarea
+id="eventoDescricao"
+placeholder="Descrição">
+</textarea>
+
+<input
+type="date"
+id="eventoData">
+
+<button
+class="primary-btn"
+id="salvarEvento">
+
+Salvar Evento
+
+</button>
+
+</div>
+
+<div id="notificacoes" class="section hidden">
+
+<h2>Enviar Notificação</h2>
+
+<input
+id="notificacaoTitulo"
+placeholder="Título">
+
+<textarea
+id="notificacaoMensagem"
+placeholder="Mensagem">
+</textarea>
+
+<button
+class="primary-btn"
+id="enviarNotificacao">
+
+Enviar
+
+</button>
+
+</div>
+
+<script type="module">
+
+/* ===========================
+   FIREBASE
+=========================== */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    signOut,
+    onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    getDoc,
+    doc,
+    updateDoc,
+    deleteDoc,
+    addDoc
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyB95-AwKHaFIkGVtbDxHz2fgJ1ZKTbG0-w",
+    authDomain: "spa-school-e6060.firebaseapp.com",
+    projectId: "spa-school-e6060",
+    storageBucket: "spa-school-e6060.firebasestorage.app",
+    messagingSenderId: "165394666049",
+    appId: "1:165394666049:web:91a1adfeaac5d5427e6cc0"
+
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ===========================
+   MENU
+=========================== */
+
+window.showSection = function(id){
+
+    document
+    .querySelectorAll(".section")
+    .forEach(sec=>{
+
+        sec.classList.add("hidden");
+
+    });
+
+    document
+    .getElementById(id)
+    .classList
+    .remove("hidden");
+
+}
+
+/* ===========================
+   LOGOUT
+=========================== */
+
+window.logout = async function(){
+
+    await signOut(auth);
+
+    location.href = "index.html";
+
+}
+
+/* ===========================
+   VERIFICAÇÃO ADMIN
+=========================== */
+
+onAuthStateChanged(
+auth,
+async(user)=>{
+
+    if(!user){
+
+        location.href =
+        "index.html";
+
+        return;
+
+    }
+
+    const ref =
+    doc(
+        db,
+        "usuarios",
+        user.uid
+    );
+
+    const snap =
+    await getDoc(ref);
+
+    if(!snap.exists()){
+
+        location.href =
+        "index.html";
+
+        return;
+
+    }
+
+    const dados =
+    snap.data();
+
+    if(!dados.admin){
+
+        location.href =
+        "index.html";
+
+        return;
+
+    }
+
+    document
+    .getElementById(
+    "adminEmail"
+    )
+    .innerText =
+    dados.email;
+
+    carregarUsuarios();
+    atualizarDashboard();
+
+});
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+async function atualizarDashboard(){
+
+    const usuarios =
+    await getDocs(
+        collection(
+            db,
+            "usuarios"
+        )
+    );
+
+    document
+    .getElementById(
+    "totalUsuarios"
+    )
+    .innerText =
+    usuarios.size;
+
+    const eventos =
+    await getDocs(
+        collection(
+            db,
+            "eventos"
+        )
+    );
+
+    document
+    .getElementById(
+    "totalEventos"
+    )
+    .innerText =
+    eventos.size;
+
+    const notificacoes =
+    await getDocs(
+        collection(
+            db,
+            "notificacoes"
+        )
+    );
+
+    document
+    .getElementById(
+    "totalNotificacoes"
+    )
+    .innerText =
+    notificacoes.size;
+
+}
+
+/* ===========================
+   USUÁRIOS
+=========================== */
+
+async function carregarUsuarios(){
+
+    const tbody =
+    document
+    .getElementById(
+    "usuariosTable"
+    );
+
+    tbody.innerHTML = "";
+
+    const usuarios =
+    await getDocs(
+        collection(
+            db,
+            "usuarios"
+        )
+    );
+
+    usuarios.forEach(docSnap=>{
+
+        const u =
+        docSnap.data();
+
+        const tr =
+        document
+        .createElement("tr");
+
+        tr.innerHTML = `
+
+        <td>${u.nome || ""}</td>
+
+        <td>${u.email || ""}</td>
+
+        <td>
+
+            ${
+                u.bloqueado
+                ? "Bloqueado"
+                : (
+                    u.aprovado
+                    ? "Aprovado"
+                    : "Pendente"
+                )
+            }
+
+        </td>
+
+        <td>
+
+        <button
+        class="action approve"
+        onclick="aprovarUsuario('${docSnap.id}')">
+
+        Aprovar
+
+        </button>
+
+        <button
+        class="action block"
+        onclick="bloquearUsuario('${docSnap.id}')">
+
+        Bloquear
+
+        </button>
+
+        <button
+        class="action delete"
+        onclick="excluirUsuario('${docSnap.id}')">
+
+        Excluir
+
+        </button>
+
+        </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+window.aprovarUsuario =
+async function(id){
+
+    await updateDoc(
+        doc(
+            db,
+            "usuarios",
+            id
+        ),
+        {
+            aprovado:true,
+            bloqueado:false
+        }
+    );
+
+    carregarUsuarios();
+
+}
+
+window.bloquearUsuario =
+async function(id){
+
+    await updateDoc(
+        doc(
+            db,
+            "usuarios",
+            id
+        ),
+        {
+            bloqueado:true
+        }
+    );
+
+    carregarUsuarios();
+
+}
+
+window.excluirUsuario =
+async function(id){
+
+    if(
+        !confirm(
+        "Deseja excluir?"
+        )
+    ) return;
+
+    await deleteDoc(
+        doc(
+            db,
+            "usuarios",
+            id
+        )
+    );
+
+    carregarUsuarios();
+
+}
+
+/* ===========================
+   EVENTOS
+=========================== */
+
+document
+.getElementById(
+"salvarEvento"
+)
+.addEventListener(
+"click",
+async()=>{
+
+    const titulo =
+    document
+    .getElementById(
+    "eventoTitulo"
+    ).value;
+
+    const descricao =
+    document
+    .getElementById(
+    "eventoDescricao"
+    ).value;
+
+    const data =
+    document
+    .getElementById(
+    "eventoData"
+    ).value;
+
+    if(!titulo){
+
+        alert(
+        "Informe o título."
+        );
+
+        return;
+
+    }
+
+    await addDoc(
+        collection(
+            db,
+            "eventos"
+        ),
+        {
+
+            titulo,
+            descricao,
+            data,
+            criadoEm:
+            new Date()
+            .toISOString()
+
+        }
+    );
+
+    alert(
+    "Evento criado."
+    );
+
+    atualizarDashboard();
+
+});
+
+/* ===========================
+   NOTIFICAÇÕES
+=========================== */
+
+document
+.getElementById(
+"enviarNotificacao"
+)
+.addEventListener(
+"click",
+async()=>{
+
+    const titulo =
+    document
+    .getElementById(
+    "notificacaoTitulo"
+    ).value;
+
+    const mensagem =
+    document
+    .getElementById(
+    "notificacaoMensagem"
+    ).value;
+
+    if(!titulo){
+
+        alert(
+        "Informe o título."
+        );
+
+        return;
+
+    }
+
+    await addDoc(
+        collection(
+            db,
+            "notificacoes"
+        ),
+        {
+
+            titulo,
+            mensagem,
+
+            enviadoEm:
+            new Date()
+            .toISOString()
+
+        }
+    );
+
+    /*
+      Aqui será integrada a
+      Firebase Cloud Messaging
+      para envio PUSH real.
+    */
+
+    alert(
+    "Notificação registrada."
+    );
+
+    atualizarDashboard();
+
+});
+
+/* ===========================
+   PWA
+=========================== */
+
+if(
+"serviceWorker"
+in navigator
+){
+
+navigator
+.serviceWorker
+.register(
+"service-worker.js"
+);
+
+}
+
+</script>
+
+</body>
+</html>
