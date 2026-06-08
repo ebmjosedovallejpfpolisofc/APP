@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>App JVP</title>
+
+<link rel="manifest" href="manifest.json">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#8B5E3C;
+    --primary-dark:#6F472B;
+    --secondary:#F5F1EC;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --text:#1f2937;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#f7f8fa;
+    min-height:100vh;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:white;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+}
+
+.logo h1{
+    font-size:22px;
+    color:var(--primary);
+}
+
+.auth-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:var(--shadow);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:var(--primary);
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-secondary{
+    background:#ececec;
+}
+
+.children-container{
+    margin-top:15px;
+}
+
+.child-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.child-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.remove-child{
+    background:var(--danger);
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.add-child{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:2px dashed var(--primary);
+    background:white;
+    color:var(--primary);
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.hidden{
+    display:none;
+}
+
+.loading{
+    text-align:center;
+    padding:10px;
+}
+
+@media(max-width:900px){
+
+.auth-container{
+    grid-template-columns:1fr;
+}
+
+.topbar{
+    flex-direction:column;
+    gap:10px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topbar">
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h1>App JVP</h1>
+    </div>
+
+    <span id="statusSistema">
+        Sistema Escolar
+    </span>
+</div>
+
+<div class="auth-container">
+
+<div class="card">
+
+<h2>Entrar</h2>
+
+<div class="input-group">
+<label>E-mail</label>
+<input
+type="email"
+id="loginEmail"
+placeholder="Digite seu e-mail">
+</div>
+
+<div class="input-group">
+<label>Senha</label>
+<input
+type="password"
+id="loginSenha"
+placeholder="Digite sua senha">
+</div>
+
+<button
+class="btn btn-primary"
+id="btnLogin">
+Entrar
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Cadastro do Responsável</h2>
+
+<div class="input-group">
+<label>Nome Completo</label>
+<input type="text" id="nomeResponsavel">
+</div>
+
+<div class="input-group">
+<label>E-mail</label>
+<input type="email" id="emailResponsavel">
+</div>
+
+<div class="input-group">
+<label>Telefone</label>
+<input type="tel" id="telefoneResponsavel">
+</div>
+
+<div class="input-group">
+<label>Senha</label>
+<input type="password" id="senhaResponsavel">
+</div>
+
+<h3 style="margin-top:20px;">
+Filhos Vinculados
+</h3>
+
+<div
+id="childrenContainer"
+class="children-container">
+</div>
+
+<button
+class="add-child"
+id="addChildBtn">
+
++ Adicionar Filho
+
+</button>
+
+<br><br>
+
+<button
+class="btn btn-primary"
+id="btnCadastro">
+
+Criar Conta
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+/* ===========================
+   FIREBASE
+=========================== */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB95-AwKHaFIkGVtbDxHz2fgJ1ZKTbG0-w",
+    authDomain: "spa-school-e6060.firebaseapp.com",
+    projectId: "spa-school-e6060",
+    storageBucket: "spa-school-e6060.firebasestorage.app",
+    messagingSenderId: "165394666049",
+    appId: "1:165394666049:web:91a1adfeaac5d5427e6cc0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ===========================
+   FILHOS
+=========================== */
+
+const childrenContainer =
+document.getElementById("childrenContainer");
+
+const addChildBtn =
+document.getElementById("addChildBtn");
+
+let childIndex = 0;
+
+addChildBtn.addEventListener(
+"click",
+() => adicionarFilho()
+);
+
+function adicionarFilho(){
+
+    childIndex++;
+
+    const div =
+    document.createElement("div");
+
+    div.className = "child-card";
+
+    div.innerHTML = `
+
+    <div class="child-header">
+
+        <strong>
+        Filho ${childIndex}
+        </strong>
+
+        <button
+        type="button"
+        class="remove-child">
+
+        Remover
+
+        </button>
+
+    </div>
+
+    <div class="input-group">
+
+        <label>
+        Nome do Aluno
+        </label>
+
+        <input
+        class="nomeAluno">
+
+    </div>
+
+    <div class="input-group">
+
+        <label>
+        Matrícula
+        </label>
+
+        <input
+        class="matriculaAluno">
+
+    </div>
+
+    <div class="input-group">
+
+        <label>
+        Turma
+        </label>
+
+        <input
+        class="turmaAluno"
+        readonly>
+
+    </div>
+
+    `;
+
+    div
+    .querySelector(".remove-child")
+    .addEventListener(
+        "click",
+        () => div.remove()
+    );
+
+    childrenContainer.appendChild(div);
+}
+
+adicionarFilho();
+
+/* ===========================
+   ADMIN
+=========================== */
+
+function ehAdmin(email){
+
+    if(
+        email ===
+        "gabrieldasilva.2013@aluno.pmf.sc.gov.br"
+    ){
+        return true;
+    }
+
+    return email
+    .toLowerCase()
+    .endsWith("@prof.pmf.sc.gov.br");
+}
+
+/* ===========================
+   LOGIN AUTOMÁTICO
+=========================== */
+
+onAuthStateChanged(
+auth,
+async(user)=>{
+
+    if(!user) return;
+
+    const userRef =
+    doc(db,"usuarios",user.uid);
+
+    const snap =
+    await getDoc(userRef);
+
+    if(!snap.exists()) return;
+
+    const dados = snap.data();
+
+    if(dados.bloqueado){
+
+        alert(
+        "Sua conta está bloqueada."
+        );
+
+        await signOut(auth);
+
+        return;
+    }
+
+    if(
+        dados.aprovado !== true
+    ){
+
+        alert(
+        "Sua conta ainda não foi aprovada."
+        );
+
+        return;
+    }
+
+    if(dados.admin){
+
+        location.href =
+        "admin.html";
+
+    }else{
+
+        location.href =
+        "painel.html";
+
+    }
+
+});
+
+/* ===========================
+   LOGIN
+=========================== */
+
+document
+.getElementById("btnLogin")
+.addEventListener(
+"click",
+async()=>{
+
+    try{
+
+        const email =
+        document
+        .getElementById(
+        "loginEmail"
+        ).value;
+
+        const senha =
+        document
+        .getElementById(
+        "loginSenha"
+        ).value;
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+    }catch(error){
+
+        alert(
+        error.message
+        );
+
+    }
+
+});
+
+/* ===========================
+   CADASTRO
+=========================== */
+
+document
+.getElementById("btnCadastro")
+.addEventListener(
+"click",
+async()=>{
+
+try{
+
+    const nome =
+    document
+    .getElementById(
+    "nomeResponsavel"
+    ).value;
+
+    const email =
+    document
+    .getElementById(
+    "emailResponsavel"
+    ).value;
+
+    const telefone =
+    document
+    .getElementById(
+    "telefoneResponsavel"
+    ).value;
+
+    const senha =
+    document
+    .getElementById(
+    "senhaResponsavel"
+    ).value;
+
+    if(
+        !nome ||
+        !email ||
+        !senha
+    ){
+        alert(
+        "Preencha todos os campos."
+        );
+        return;
+    }
+
+    const filhos = [];
+
+    document
+    .querySelectorAll(
+    ".child-card"
+    )
+    .forEach(card=>{
+
+        filhos.push({
+
+            nome:
+            card
+            .querySelector(
+            ".nomeAluno"
+            ).value,
+
+            matricula:
+            card
+            .querySelector(
+            ".matriculaAluno"
+            ).value,
+
+            turma:
+            card
+            .querySelector(
+            ".turmaAluno"
+            ).value
+
+        });
+
+    });
+
+    const cred =
+    await createUserWithEmailAndPassword(
+        auth,
+        email,
+        senha
+    );
+
+    await setDoc(
+        doc(
+            db,
+            "usuarios",
+            cred.user.uid
+        ),
+        {
+
+            nome,
+            email,
+            telefone,
+
+            filhos,
+
+            admin:
+            ehAdmin(email),
+
+            aprovado:
+            ehAdmin(email),
+
+            bloqueado:false,
+
+            criadoEm:
+            new Date()
+            .toISOString()
+
+        }
+    );
+
+    alert(
+    "Conta criada com sucesso!"
+    );
+
+}catch(error){
+
+    alert(
+    error.message
+    );
+
+}
+
+});
+
+/* ===========================
+   XLSX
+=========================== */
+
+/*
+
+Aqui será integrada a leitura
+do arquivo:
+
+matriculas.xlsx
+
+usando SheetJS.
+
+Fluxo:
+
+1. Usuário digita matrícula
+
+2. Sistema procura no XLSX
+
+3. Se encontrar:
+
+Nome
+Turma
+
+4. Preenche automaticamente
+
+*/
+
+if("serviceWorker" in navigator){
+
+    navigator
+    .serviceWorker
+    .register(
+        "service-worker.js"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
